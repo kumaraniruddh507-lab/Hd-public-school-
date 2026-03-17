@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment - HD Public School</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Book Appointment</h2>
+<p>Fill all details for booking a visit.</p>
+
+<form id="appointmentForm">
+<input type="hidden" name="type" value="Appointment">
+
+<input name="visitor_name" placeholder="Visitor Name" required>
+<input name="student_name" placeholder="Student Name" required>
+<input name="class" placeholder="Class" required>
+<input name="date" type="date" required>
+<input name="time" type="time" required>
+<input name="mobile" placeholder="Mobile Number" required>
+<input name="address" placeholder="Address" required>
+<input name="purpose" placeholder="Purpose of Visit" required>
+<input name="relation" placeholder="Relation with Student" required>
+<textarea name="message" placeholder="Additional Information"></textarea>
+
+<button type="submit">Book Appointment</button>
+</form>
+
+<script>
+document.getElementById("appointmentForm").onsubmit = function(e){
+    e.preventDefault();
+    let form = this;
+    fetch("https://script.google.com/macros/s/AKfycbxiXF_aQOXBU4uX4-pPa8GzV9U649jpD0dhescKydv3kOwZBk1d-_u-Li5oJW_AaPfM/exec", {
+        method: "POST",
+        body: new FormData(form)
+    }).then(()=>{
+        alert("✅ Appointment booked successfully!");
+        form.reset();
+    }).catch(()=>alert("❌ Error booking appointment"));
+}
+</script>
+
+</body>
+</html>
